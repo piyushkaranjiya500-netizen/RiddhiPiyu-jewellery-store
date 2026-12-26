@@ -1,163 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#a83263">
-<title>Riddhi Piyu</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#79002d">
+<title>Riddhi_Piyu | Artificial Jewellery Store</title>
+<meta name="description" content="Riddhi_Piyu Artificial Jewellery Store – stylish jewellery and hair accessories from Mandsaur, Madhya Pradesh.">
 <style>
-:root{--ink:#281c25;--pink:#a83263;--soft:#fff4f7;--gold:#c99b43}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#fff}
-header{background:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #00000010}
-.logo{font-family:Georgia,serif;font-size:23px;font-weight:bold;color:var(--pink)}nav{display:flex;gap:18px;font-size:14px}nav a{color:inherit;text-decoration:none}
-.cart{border:0;background:var(--pink);color:white;padding:10px 15px;border-radius:22px;cursor:pointer}
-.hero{padding:55px 7%;background:linear-gradient(110deg,#fff0f5,#fff9ee);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px}
-.hero h1{font: bold clamp(32px,5vw,54px)/1.12 Georgia,serif;margin:0 0 14px}.hero p{line-height:1.7;color:#66545e}.hero .tag{color:var(--pink);font-weight:bold;letter-spacing:2px;font-size:12px}
-.hero img{width:100%;max-height:330px;object-fit:cover;border-radius:18px}
-.primary{display:inline-block;background:var(--pink);color:white;text-decoration:none;border:0;padding:13px 20px;border-radius:25px;margin-top:12px;cursor:pointer}
-section{padding:35px 5%}.section-head{text-align:center;margin-bottom:24px}.section-head h2{font: bold 30px Georgia,serif;margin:0 0 8px}.section-head p{color:#806d76;margin:0}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:22px}.filters button{border:1px solid #ead5de;background:white;border-radius:20px;padding:9px 15px;cursor:pointer}.filters button.active{background:var(--pink);color:#fff;border-color:var(--pink)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{border:1px solid #f0e4e9;border-radius:14px;overflow:hidden;background:white}.product img{width:100%;height:190px;object-fit:cover;background:var(--soft)}.info{padding:13px}.info h3{font-size:15px;margin:0 0 7px}.price{font-weight:bold;color:var(--pink)}.info small{display:block;color:#897780;margin:6px 0 10px}.add{width:100%;border:0;background:#2d2028;color:white;padding:10px;border-radius:8px;cursor:pointer}
-.admin{max-width:850px;margin:20px auto;border:1px solid #ead5de;border-radius:14px;padding:18px;background:#fffafd}.admin h2{margin-top:0}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin input,.admin select{width:100%;padding:11px;border:1px solid #e5cbd6;border-radius:8px;margin:5px 0 10px}.admin button,.admin .admin-btn{border:0;background:#2d2028;color:white;padding:10px 14px;border-radius:8px;cursor:pointer;margin:4px 4px 4px 0}.admin .danger{background:#a83232}.admin .hint{font-size:12px;color:#76666e;line-height:1.5}.admin-list{display:grid;gap:8px;margin-top:12px}.admin-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:8px 0}.admin-row img{width:52px;height:52px;object-fit:cover;border-radius:8px}.admin-row span{flex:1;font-size:13px}.note{background:var(--soft);border:1px solid #f3dce5;padding:16px;border-radius:12px;text-align:center;line-height:1.6}
-footer{background:#2c2028;color:white;padding:28px 6%;text-align:center;font-size:13px;line-height:1.7}
-.drawer{position:fixed;right:0;top:0;height:100%;width:min(390px,100%);background:white;z-index:10;box-shadow:-5px 0 25px #0002;padding:20px;transform:translateX(110%);transition:.25s;overflow:auto}.drawer.open{transform:translateX(0)}.drawer-top{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f5e9ee;padding:8px 12px;border-radius:8px}.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}.checkout{width:100%;margin-top:16px;background:var(--pink);color:white;border:0;padding:13px;border-radius:9px;font-weight:bold;cursor:pointer}
-@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:38px 6%}.hero img{max-height:230px}nav{display:none}}
-@media(max-width:390px){.products{gap:10px}.product img{height:145px}.info{padding:10px}}
+:root{--wine:#79002d;--wine2:#a20d4c;--gold:#d9a441;--cream:#fff7f2;--ink:#28151d;--muted:#765e66}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fffaf8;color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.top{background:var(--wine);color:#fff;padding:9px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(110deg,#fff,#ffedf2);padding:15px 5%;display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:62px;height:62px;flex:none}.brandname{font-family:Georgia,serif;font-size:clamp(25px,4vw,39px);font-weight:bold;color:var(--wine);line-height:1}.tag{font-size:12px;letter-spacing:2px;color:#9a6a29;margin-top:6px}
+.search{display:flex;flex:1;max-width:430px;min-width:190px}.search input{width:100%;padding:12px 14px;border:1px solid #e5cbd3;border-radius:25px 0 0 25px;background:#fff}.search button{border:0;background:var(--wine);color:white;padding:0 18px;border-radius:0 25px 25px 0;cursor:pointer}
+nav{background:var(--wine);color:white;padding:13px 5%;display:flex;gap:24px;overflow:auto;white-space:nowrap;font-size:14px}nav a:hover{color:#ffd98b}
+.hero{margin:18px auto 0;width:90%;min-height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 75% 20%,#ffe4a9,transparent 25%),linear-gradient(115deg,#f8c9d5,#fff1e7 48%,#e7a6b8);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:35px 6%;gap:20px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,64px);color:var(--wine);margin:0 0 8px}.hero p{font-family:Georgia,serif;font-size:22px;margin:0 0 20px;color:#572333}.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 12px 10px #9c426044)}
+.btn{display:inline-block;background:var(--wine);color:white;border:0;border-radius:25px;padding:12px 22px;cursor:pointer;font-weight:bold}.btn:hover{background:var(--wine2)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:90%;margin:16px auto}.trust div{background:white;border:1px solid #f0dce2;border-radius:12px;padding:13px;text-align:center;font-size:13px}
+section{width:90%;margin:35px auto}.section-title{text-align:center;color:var(--wine);font: bold 28px Georgia,serif;margin-bottom:18px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:#fff;border:1px solid #efd9df;border-radius:15px;padding:18px 8px;text-align:center;cursor:pointer}.cat b{display:block;font-size:14px;margin-top:8px}.cat .emoji{font-size:34px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid #efdee3;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #5c17300b}.product-art{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe9ed,#fff6e8);font-size:65px}.product-info{padding:13px}.product h3{font-size:15px;margin:0 0 8px}.price{color:var(--wine);font-weight:bold}.old{color:#9b8b90;text-decoration:line-through;font-size:12px;margin-left:6px}.product button{width:100%;margin-top:12px}
+.about{background:#fff0f3;border-radius:18px;padding:25px;line-height:1.7}.about h2{color:var(--wine);font-family:Georgia,serif;margin-top:0}
+footer{background:#57001f;color:#fff;padding:30px 5% 15px;margin-top:45px}.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.footgrid h3{color:#ffd98b}.footgrid p,.footgrid a{font-size:14px;line-height:1.8}.copyright{text-align:center;border-top:1px solid #ffffff40;margin-top:22px;padding-top:15px;font-size:12px}
+.cart-fab{position:fixed;right:18px;bottom:18px;z-index:5;border-radius:30px;box-shadow:0 5px 18px #0003}
+.modal{display:none;position:fixed;inset:0;background:#16050bb8;z-index:10;padding:20px;overflow:auto}.modal.open{display:block}.panel{max-width:560px;margin:4vh auto;background:white;border-radius:18px;padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f5e5ea;border-radius:50%;width:34px;height:34px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:10px 0}.qty button{padding:3px 9px;border:1px solid #ddd;background:#fff;border-radius:6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid input,.formgrid textarea{width:100%;padding:11px;border:1px solid #dfcbd1;border-radius:9px;margin:5px 0 10px}.formgrid textarea{grid-column:1/-1;min-height:65px}.full{grid-column:1/-1}.small{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding:30px 7%}.hero-art{font-size:75px}.trust{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr}.search{order:3;max-width:none;flex-basis:100%}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.formgrid textarea,.full{grid-column:auto}}
 </style>
 </head>
 <body>
+<div class="top"><span>WhatsApp / Call: +91 7746810553</span><span>Mandsaur, Madhya Pradesh – 458002</span><span>Riddhi_Piyu Artificial Jewellery Store</span></div>
 <header>
- <div class="logo">Riddhi Piyu</div>
- <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#payment">Payment</a><a href="#contact">Contact</a></nav>
- <button class="cart" onclick="openCart()">Cart (<span id="count">0</span>)</button>
+ <a class="brand" href="#">
+  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Riddhi Piyu logo">
+   <path d="M22 31 L12 12 L31 20 L42 5 L51 20 L70 10 L67 31" fill="#d9a441" stroke="#9d6a19" stroke-width="2"/>
+   <path d="M18 35 Q50 15 82 35 L75 78 Q50 96 25 78Z" fill="#fff4e7" stroke="#d9a441" stroke-width="4"/>
+   <text x="50" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="43" font-weight="bold" fill="#79002d">RP</text>
+   <circle cx="50" cy="28" r="4" fill="#79002d"/>
+  </svg>
+  <div><div class="brandname">Riddhi_Piyu</div><div class="tag">ARTIFICIAL JEWELLERY STORE</div></div>
+ </a>
+ <div class="search"><input id="search" placeholder="Search jewellery..." aria-label="Search products"><button onclick="searchProducts()">Search</button></div>
+ <button class="btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
+<nav><a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Shop</a><a href="#about">About Us</a><a href="#contact">Contact</a><a href="#policies">Policies</a></nav>
 <main>
-<div class="hero" id="home">
- <div><div class="tag">STYLE • BEAUTY • ELEGANCE</div><h1>हर लुक में जोड़ें खूबसूरती</h1><p>Artificial Jewellery और Hair Accessories का खूबसूरत कलेक्शन। अपने पसंदीदा डिजाइन चुनें और सुरक्षित ऑनलाइन पेमेंट के साथ ऑर्डर करें।</p><a class="primary" href="#shop">Shop Now</a></div>
- <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85" alt="Fashion jewellery collection">
-</div>
-<section id="shop">
- <div class="section-head"><h2>Our Collection</h2><p>आपकी पसंद, आपका स्टाइल</p></div>
- <div class="filters">
-  <button class="active" onclick="filterProducts('All',this)">All</button>
-  <button onclick="filterProducts('Necklace',this)">Necklace</button>
-  <button onclick="filterProducts('Earrings',this)">Earrings</button>
-  <button onclick="filterProducts('Bangles',this)">Bangles</button>
-  <button onclick="filterProducts('Hair Accessories',this)">Hair Accessories</button>
- </div>
- <div class="products" id="products"></div>
-</section>
-<section id="payment"><div class="note"><b>Direct UPI Payment</b><br>भुगतान आपके UPI ऐप में खुलेगा। पेमेंट सफल होने के बाद UPI ऐप की रसीद सुरक्षित रखें और ऑर्डर की पुष्टि के लिए विक्रेता से संपर्क करें। भुगतान की अपने-आप पुष्टि इस वेबसाइट से नहीं होती।</div></section>
-<section id="manage">
- <div class="admin">
-  <h2>Store Manager</h2>
-  <p class="hint">यह मैनेजर इसी ब्राउज़र/डिवाइस में बदलाव सेव करता है। पहली बार PIN <b>1234</b> है। इसे नीचे बदलें। PIN बदलना केवल इस डिवाइस पर एडिटिंग स्क्रीन छिपाता है, मजबूत ऑनलाइन सुरक्षा नहीं है।</p>
-  <div id="adminLogin">
-   <label>Manager PIN</label><input id="adminPin" type="password" inputmode="numeric" placeholder="PIN डालें">
-   <button onclick="loginAdmin()">Open Manager</button>
-  </div>
-  <div id="adminPanel" hidden>
-   <h3 id="formTitle">नया प्रोडक्ट जोड़ें</h3>
-   <div class="admin-grid">
-    <div><label>Product Name</label><input id="pName" placeholder="जैसे Pearl Earrings"></div>
-    <div><label>Category</label><select id="pCat"><option>Necklace</option><option>Earrings</option><option>Bangles</option><option>Hair Accessories</option></select></div>
-    <div><label>Price (₹)</label><input id="pPrice" type="number" min="1" placeholder="उदाहरण: 299"></div>
-    <div><label>Product Photo</label><input id="pPhoto" type="file" accept="image/*"></div>
-   </div>
-   <p class="hint">फोटो चुनने पर वह इसी ब्राउज़र में सेव होगी। बेहतर है छोटी JPG/PNG फोटो अपलोड करें।</p>
-   <button onclick="saveProduct()">Save Product</button><button class="admin-btn" onclick="resetForm()">Clear Form</button>
-   <div class="admin-list" id="adminList"></div>
-   <hr>
-   <h3>Store Settings</h3>
-   <label>UPI ID</label><input id="upiId" placeholder="yourname@upi">
-   <label>दुकान/पेमेंट नाम</label><input id="upiName" placeholder="Riddhi Piyu">
-   <label>नया Manager PIN</label><input id="newPin" type="password" placeholder="नया PIN (4 या अधिक अंक)">
-   <button onclick="saveSettings()">Save Settings</button>
-   <button onclick="exportBackup()">Download Product Backup</button>
-   <label class="admin-btn" for="backupFile">Restore Backup JSON</label><input id="backupFile" type="file" accept="application/json" onchange="importBackup(event)">
-   <p class="hint">ध्यान दें: ब्राउज़र का डेटा साफ करने या दूसरे मोबाइल/ब्राउज़र पर जाने से पहले बैकअप डाउनलोड करें। वेबसाइट को सभी ग्राहकों के लिए अपडेट करने हेतु बदली हुई HTML फाइल दोबारा होस्ट करनी होगी; ग्राहक द्वारा अपलोड की गई फोटो/कीमत अपने-आप आपकी लाइव साइट पर प्रकाशित नहीं होती।</p>
-   <button class="danger" onclick="logoutAdmin()">Close Manager</button>
-  </div>
- </div>
-</section>
-<section id="contact"><div class="section-head"><h2>Contact Us</h2><p>ऑर्डर या प्रोडक्ट की जानकारी के लिए हमसे संपर्क करें।</p><p>WhatsApp Orders: <b>+91 7697132066</b></p></div></section>
+<div class="hero"><div><h1>Riddhi_Piyu</h1><p>Har Pal Bane Khaas…</p><p>Style • Elegance • Beauty</p><a class="btn" href="#products">Shop Collection</a></div><div class="hero-art">👑 💎 ✨</div></div>
+<div class="trust"><div>🚚<br><b>Shipping</b><br>Charges at checkout</div><div>🔒<br><b>Secure Order</b><br>Order confirmation on WhatsApp</div><div>💬<br><b>Customer Support</b><br>Direct assistance</div><div>🎁<br><b>New Collection</b><br>Fresh styles</div></div>
+<section id="categories"><h2 class="section-title">Shop by Category</h2><div class="categories">
+<div class="cat" onclick="filterCategory('Earrings')"><span class="emoji">💎</span><b>Earrings</b></div>
+<div class="cat" onclick="filterCategory('Necklaces')"><span class="emoji">📿</span><b>Necklaces</b></div>
+<div class="cat" onclick="filterCategory('Bangles')"><span class="emoji">✨</span><b>Bangles</b></div>
+<div class="cat" onclick="filterCategory('Rings')"><span class="emoji">💍</span><b>Rings</b></div>
+<div class="cat" onclick="filterCategory('Hair Accessories')"><span class="emoji">🎀</span><b>Hair Accessories</b></div>
+<div class="cat" onclick="filterCategory('Combo Sets')"><span class="emoji">👑</span><b>Combo Sets</b></div>
+</div></section>
+<section id="products"><h2 class="section-title">Our Collection</h2><p class="small">नीचे दिए गए प्रोडक्ट शुरुआती उदाहरण हैं। बिक्री शुरू करने से पहले इनके नाम, कीमत और फोटो अपने असली स्टॉक के अनुसार बदलें।</p><div class="products" id="productGrid"></div></section>
+<section class="about" id="about"><h2>About Riddhi_Piyu</h2><p>Riddhi_Piyu Artificial Jewellery Store में आपका स्वागत है। हमारा उद्देश्य आपके खास पलों के लिए सुंदर और किफायती jewellery तथा hair accessories उपलब्ध कराना है।</p></section>
 </main>
-<footer>© 2026 Riddhi Piyu · Artificial Jewellery & Hair Accessories<br>Direct UPI checkout · भुगतान की पुष्टि विक्रेता द्वारा UPI ऐप/बैंक में की जाएगी।</footer>
-<div class="drawer" id="drawer">
- <div class="drawer-top"><h2>Your Cart</h2><button class="close" onclick="closeCart()">Close</button></div>
- <div id="cartitems">आपका Cart खाली है।</div>
- <div id="total" style="font-weight:bold;margin-top:14px"></div>
- <button class="checkout" id="checkoutStart" onclick="showOrderForm()">Continue to Checkout</button>
- <div id="orderForm" hidden style="margin-top:18px">
-  <h3>डिलीवरी की जानकारी</h3>
-  <label for="buyerName">पूरा नाम</label>
-  <input id="buyerName" autocomplete="name" placeholder="अपना नाम लिखें" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px">
-  <label for="buyerPhone">मोबाइल नंबर</label>
-  <input id="buyerPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px">
-  <label for="buyerAddress">पूरा डिलीवरी एड्रेस</label>
-  <textarea id="buyerAddress" placeholder="मकान/गली, गाँव/शहर, तहसील, जिला, राज्य" style="width:100%;min-height:85px;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px;font:inherit"></textarea>
-  <label for="buyerPin">पिन कोड</label>
-  <input id="buyerPin" type="text" inputmode="numeric" maxlength="6" placeholder="6 अंकों का PIN code" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px">
-  <button class="checkout" onclick="submitOrder()">WhatsApp पर ऑर्डर भेजें और UPI खोलें</button>
-  <p style="font-size:12px;color:#76666e;line-height:1.5">पहले WhatsApp पर ऑर्डर विवरण भेजें, फिर UPI ऐप में भुगतान करें। भुगतान सफल होने की पुष्टि अपने UPI ऐप/बैंक में जरूर करें।</p>
- </div>
- <p style="font-size:12px;color:#76666e;line-height:1.5">केवल UPI ऐप में सफल रसीद दिखने पर ही भुगतान पूरा माना जाएगा।</p>
+<footer>
+<div class="footgrid">
+ <div id="contact"><h3>Contact Us</h3><p>Phone / WhatsApp: +91 7746810553<br>Address: Mandsaur, Madhya Pradesh – 458002</p></div>
+ <div><h3>Quick Links</h3><p><a href="#about">About Us</a><br><a href="#policies">Shipping Policy</a><br><a href="#policies">Return / Exchange Policy</a><br><a href="#policies">Privacy Policy</a></p></div>
+ <div id="policies"><h3>Store Policies</h3><p>Shipping charges और delivery time order confirm करते समय बताए जाएंगे। Return / exchange की शर्तें खरीदने से पहले ग्राहक को स्पष्ट रूप से बताएं। Privacy: ग्राहक की जानकारी केवल order पूरा करने के लिए उपयोग करें।</p></div>
+</div><div class="copyright">© <span id="year"></span> Riddhi_Piyu Artificial Jewellery Store. All rights reserved.</div>
+</footer>
+<button class="btn cart-fab" onclick="openCart()">🛒 View Cart (<span id="fabCount">0</span>)</button>
+<div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="panel">
+<div class="panel-head"><h2>Your Cart</h2><button class="close" onclick="closeCart()">✕</button></div>
+<div id="cartItems"></div><h3 id="total"></h3>
+<h3>Delivery Details</h3>
+<div class="formgrid">
+<div><label>Full Name *</label><input id="custName" autocomplete="name" placeholder="Your name"></div>
+<div><label>Mobile *</label><input id="custPhone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile"></div>
+<div class="full"><label>Full Address *</label><input id="custAddress" autocomplete="street-address" placeholder="House no., street, area"></div>
+<div><label>City *</label><input id="custCity" value="Mandsaur"></div>
+<div><label>State *</label><input id="custState" value="Madhya Pradesh"></div>
+<div><label>PIN Code *</label><input id="custPin" inputmode="numeric" value="458002"></div>
+<textarea id="custNote" placeholder="Landmark / order note (optional)"></textarea>
 </div>
+<p class="small">Order WhatsApp पर भेजने से पहले सभी details जांच लें। Payment की जानकारी और final total seller द्वारा confirm किया जाएगा।</p>
+<button class="btn" style="width:100%" onclick="sendOrder()">Place Order on WhatsApp</button>
+</div></div>
 <script>
-const DEFAULT_PRODUCTS=[
- {id:1,name:"Traditional Necklace Set",cat:"Necklace",price:599,img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80"},
- {id:2,name:"Elegant Jhumka Earrings",cat:"Earrings",price:249,img:"https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80"},
- {id:3,name:"Classic Bangles Set",cat:"Bangles",price:349,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"},
- {id:4,name:"Fashion Hair Clips",cat:"Hair Accessories",price:149,img:"https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=700&q=80"}
+const WHATSAPP_NUMBER="917746810553"; // Store contact number
+// अपने असली products, prices और photo URLs यहां बदलें।
+const products=[
+ {id:1,name:"Elegant Earrings",category:"Earrings",price:199,icon:"💎"},
+ {id:2,name:"Stylish Necklace Set",category:"Necklaces",price:499,icon:"📿"},
+ {id:3,name:"Beautiful Bangles",category:"Bangles",price:249,icon:"✨"},
+ {id:4,name:"Fashion Ring",category:"Rings",price:129,icon:"💍"},
+ {id:5,name:"Hair Accessories",category:"Hair Accessories",price:99,icon:"🎀"},
+ {id:6,name:"Combo Jewellery Set",category:"Combo Sets",price:699,icon:"👑"}
 ];
-const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
-let products=load('piyush_products_v2',DEFAULT_PRODUCTS),cart=[],editingId=null,photoData='';
-let settings=load('piyush_settings_v2',{upi:'7697132066@ybl',upiName:'Riddhi Piyu',pin:'1234'});
-function persist(){localStorage.setItem('piyush_products_v2',JSON.stringify(products))}
-function render(list=products){document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><img src="${p.img}" alt="${escapeHtml(p.name)}"><div class="info"><h3>${escapeHtml(p.name)}</h3><div class="price">₹${p.price}</div><small>${escapeHtml(p.cat)}</small><button class="add" onclick="add(${p.id})">Add to Cart</button></div></article>`).join('')}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function filterProducts(cat,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(cat==='All'?products:products.filter(p=>p.cat===cat))}
-function add(id){let p=products.find(x=>x.id===id);if(!p)return;let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart()}
-function updateCart(){let n=cart.reduce((s,p)=>s+p.qty,0);document.getElementById('count').textContent=n;let el=document.getElementById('cartitems');el.innerHTML=cart.length?cart.map(p=>`<div class="cartline"><span>${escapeHtml(p.name)}<br>₹${p.price} × ${p.qty}</span><button class="close" onclick="removeItem(${p.id})">Remove</button></div>`).join(''):'आपका Cart खाली है।';document.getElementById('total').textContent='Total: ₹'+cart.reduce((s,p)=>s+p.price*p.qty,0)}
-function removeItem(id){cart=cart.filter(p=>p.id!==id);updateCart()}
-function openCart(){document.getElementById('drawer').classList.add('open')}
-function closeCart(){document.getElementById('drawer').classList.remove('open')}
-function showOrderForm(){
- if(!cart.length){alert('पहले Cart में प्रोडक्ट जोड़ें।');return}
- document.getElementById('orderForm').hidden=false;
- document.getElementById('checkoutStart').hidden=true;
-}
-function submitOrder(){
- const name=document.getElementById('buyerName').value.trim();
- const phone=document.getElementById('buyerPhone').value.trim();
- const address=document.getElementById('buyerAddress').value.trim();
- const pin=document.getElementById('buyerPin').value.trim();
- if(!name||!/^\\d{10}$/.test(phone)||!address||!/^\\d{6}$/.test(pin)){
-  alert('कृपया नाम, सही 10 अंकों का मोबाइल नंबर, पूरा पता और 6 अंकों का PIN code भरें।');return;
- }
- const upi=settings.upi||'';
- if(!upi||!upi.includes('@')){alert('Store Manager में सही UPI ID सेव करें।');return}
- const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- const summary=cart.map(p=>`${p.name} x ${p.qty} = ₹${p.price*p.qty}`).join('\\n');
- const message=`नया ऑर्डर - Riddhi Piyu Jewellery\\nनाम: ${name}\\nमोबाइल: ${phone}\\nडिलीवरी पता: ${address}\\nपिन कोड: ${pin}\\n\\nप्रोडक्ट:\\n${summary}\\n\\nकुल: ₹${total}\\nग्राहक UPI ऐप में भुगतान की रसीद से पुष्टि करेगा।`;
- const whatsappUrl='https://wa.me/917697132066?text='+encodeURIComponent(message);
- const upiUrl='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(settings.upiName||'Riddhi Piyu')+'&am='+total+'&cu=INR&tn='+encodeURIComponent('Riddhi Piyu jewellery order');
- // Open WhatsApp directly from the customer's button tap to avoid popup blocking.
- window.open(whatsappUrl,'_blank');
- setTimeout(()=>{window.location.href=upiUrl;},800);
-}
-function loginAdmin(){if(document.getElementById('adminPin').value===settings.pin){document.getElementById('adminLogin').hidden=true;document.getElementById('adminPanel').hidden=false;document.getElementById('upiId').value=settings.upi;document.getElementById('upiName').value=settings.upiName;showAdminList()}else alert('गलत PIN')}
-function logoutAdmin(){document.getElementById('adminPanel').hidden=true;document.getElementById('adminLogin').hidden=false;document.getElementById('adminPin').value=''}
-function showAdminList(){document.getElementById('adminList').innerHTML=products.map(p=>`<div class="admin-row"><img src="${p.img}" alt=""><span><b>${escapeHtml(p.name)}</b><br>₹${p.price} · ${escapeHtml(p.cat)}</span><button onclick="editProduct(${p.id})">Edit</button><button class="danger" onclick="deleteProduct(${p.id})">Delete</button></div>`).join('')}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;editingId=id;photoData=p.img;document.getElementById('pName').value=p.name;document.getElementById('pCat').value=p.cat;document.getElementById('pPrice').value=p.price;document.getElementById('formTitle').textContent='प्रोडक्ट एडिट करें';document.getElementById('pPhoto').value='';document.getElementById('manage').scrollIntoView({behavior:'smooth'})}
-function resetForm(){editingId=null;photoData='';['pName','pPrice','pPhoto'].forEach(id=>document.getElementById(id).value='');document.getElementById('formTitle').textContent='नया प्रोडक्ट जोड़ें'}
-document.getElementById('pPhoto').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>1200000){alert('फोटो 1.2 MB से छोटी रखें।');e.target.value='';return}const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)});
-function saveProduct(){const name=document.getElementById('pName').value.trim(),cat=document.getElementById('pCat').value,price=Number(document.getElementById('pPrice').value);if(!name||!Number.isFinite(price)||price<=0){alert('नाम और सही कीमत भरें।');return}if(editingId){let p=products.find(x=>x.id===editingId);Object.assign(p,{name,cat,price,img:photoData||p.img})}else products.push({id:Date.now(),name,cat,price,img:photoData||'https://placehold.co/600x600?text=Product+Photo'});try{persist()}catch(e){alert('स्टोरेज भर गया। छोटी फोटो इस्तेमाल करें या कुछ पुराने प्रोडक्ट हटाएँ।');return}render();showAdminList();resetForm();alert('प्रोडक्ट इसी ब्राउज़र में सेव हो गया।')}
-function deleteProduct(id){if(!confirm('यह प्रोडक्ट हटाएँ?'))return;products=products.filter(p=>p.id!==id);persist();render();showAdminList();cart=cart.filter(p=>p.id!==id);updateCart()}
-function saveSettings(){settings.upi=document.getElementById('upiId').value.trim();settings.upiName=document.getElementById('upiName').value.trim()||'Riddhi Piyu';const pin=document.getElementById('newPin').value.trim();if(pin){if(pin.length<4){alert('PIN कम से कम 4 अंक/अक्षर का रखें।');return}settings.pin=pin}localStorage.setItem('piyush_settings_v2',JSON.stringify(settings));document.getElementById('newPin').value='';alert('Settings सेव हो गईं।')}
-function exportBackup(){const blob=new Blob([JSON.stringify({products,settings},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='piyush-jewellery-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.products))throw Error();products=d.products;settings={...settings,...(d.settings||{})};persist();localStorage.setItem('piyush_settings_v2',JSON.stringify(settings));render();showAdminList();alert('Backup restore हो गया।')}catch{alert('यह सही backup JSON नहीं है।')}};r.readAsText(f)}
-render();updateCart();
+let cart=JSON.parse(localStorage.getItem("rp_cart")||"[]");
+function renderProducts(items=products){document.getElementById("productGrid").innerHTML=items.map(p=>`<article class="product"><div class="product-art">${p.icon}</div><div class="product-info"><h3>${p.name}</h3><span class="price">₹${p.price}</span><button class="btn" onclick="addToCart(${p.id})">Add to Cart</button></div></article>`).join("")||"<p>No products found.</p>";}
+function saveCart(){localStorage.setItem("rp_cart",JSON.stringify(cart));updateCartCount();}
+function updateCartCount(){let n=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartCount").textContent=n;document.getElementById("fabCount").textContent=n;}
+function addToCart(id){let x=cart.find(i=>i.id===id);if(x)x.qty++;else cart.push({id,qty:1});saveCart();alert("Product added to cart.");}
+function openCart(){renderCart();document.getElementById("cartModal").classList.add("open");}
+function closeCart(){document.getElementById("cartModal").classList.remove("open");}
+function renderCart(){let el=document.getElementById("cartItems");if(!cart.length){el.innerHTML="<p>Your cart is empty.</p>";document.getElementById("total").textContent="";return;}el.innerHTML=cart.map(x=>{let p=products.find(z=>z.id===x.id);return `<div class="cartline"><span>${p.name} – ₹${p.price} × ${x.qty}</span><span class="qty"><button onclick="changeQty(${x.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${x.id},1)">+</button></span></div>`}).join("");document.getElementById("total").textContent="Subtotal: ₹"+cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);}
+function changeQty(id,d){let x=cart.find(i=>i.id===id);if(x){x.qty+=d;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);}saveCart();renderCart();}
+function sendOrder(){if(!cart.length){alert("Cart is empty.");return;}let name=document.getElementById("custName").value.trim(),phone=document.getElementById("custPhone").value.trim(),address=document.getElementById("custAddress").value.trim(),city=document.getElementById("custCity").value.trim(),state=document.getElementById("custState").value.trim(),pin=document.getElementById("custPin").value.trim();if(!name||!phone||!address||!city||!state||!/^\d{6}$/.test(pin)){alert("Please fill all required details and a valid 6-digit PIN code.");return;}if(!/^[6-9]\d{9}$/.test(phone)){alert("Please enter a valid 10-digit Indian mobile number.");return;}let lines=cart.map(x=>{let p=products.find(z=>z.id===x.id);return `${p.name} x ${x.qty} = Rs ${p.price*x.qty}`;}).join("\n");let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);let msg=`New order – Riddhi_Piyu\n\n${lines}\nSubtotal: Rs ${total}\n\nCustomer: ${name}\nMobile: ${phone}\nAddress: ${address}, ${city}, ${state} – ${pin}\nNote: ${document.getElementById("custNote").value.trim()}\n\nPlease confirm availability, shipping and final payment details.`;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");}
+function searchProducts(){let q=document.getElementById("search").value.toLowerCase();renderProducts(products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q)));document.getElementById("products").scrollIntoView();}
+function filterCategory(c){renderProducts(products.filter(p=>p.category===c));document.getElementById("products").scrollIntoView();}
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCartCount();
+document.getElementById("cartModal").addEventListener("click",e=>{if(e.target.id==="cartModal")closeCart();});
 </script>
-</body>
-</html>
+</body></html>

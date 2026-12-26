@@ -80,15 +80,28 @@ footer{background:#2c2028;color:white;padding:28px 6%;text-align:center;font-siz
   </div>
  </div>
 </section>
-<section id="contact"><div class="section-head"><h2>Contact Us</h2><p>ऑर्डर या प्रोडक्ट की जानकारी के लिए हमसे संपर्क करें।</p><p>WhatsApp नंबर यहाँ जोड़ें: <b>अपना बिजनेस नंबर डालें</b></p></div></section>
+<section id="contact"><div class="section-head"><h2>Contact Us</h2><p>ऑर्डर या प्रोडक्ट की जानकारी के लिए हमसे संपर्क करें।</p><p>WhatsApp Orders: <b>+91 7697132066</b></p></div></section>
 </main>
-<footer>© 2026 Riddhi Piyu · Artificial Jewellery & Hair Accessories<br>Demo storefront — live payments अभी कनेक्ट नहीं हैं।</footer>
+<footer>© 2026 Riddhi Piyu · Artificial Jewellery & Hair Accessories<br>Direct UPI checkout · भुगतान की पुष्टि विक्रेता द्वारा UPI ऐप/बैंक में की जाएगी।</footer>
 <div class="drawer" id="drawer">
  <div class="drawer-top"><h2>Your Cart</h2><button class="close" onclick="closeCart()">Close</button></div>
  <div id="cartitems">आपका Cart खाली है।</div>
  <div id="total" style="font-weight:bold;margin-top:14px"></div>
- <button class="checkout" onclick="checkout()">Continue to Prepaid Checkout</button>
- <p style="font-size:12px;color:#76666e;line-height:1.5">Direct UPI से भुगतान होगा। पेमेंट की पुष्टि UPI ऐप/बैंक में खुद जाँचें; केवल वेबसाइट पर लौट आने से ऑर्डर paid नहीं माना जाएगा।</p>
+ <button class="checkout" id="checkoutStart" onclick="showOrderForm()">Continue to Checkout</button>
+ <div id="orderForm" hidden style="margin-top:18px">
+  <h3>डिलीवरी की जानकारी</h3>
+  <label for="buyerName">पूरा नाम</label>
+  <input id="buyerName" autocomplete="name" placeholder="अपना नाम लिखें" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px">
+  <label for="buyerPhone">मोबाइल नंबर</label>
+  <input id="buyerPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 अंकों का मोबाइल नंबर" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px">
+  <label for="buyerAddress">पूरा डिलीवरी एड्रेस</label>
+  <textarea id="buyerAddress" placeholder="मकान/गली, गाँव/शहर, तहसील, जिला, राज्य" style="width:100%;min-height:85px;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px;font:inherit"></textarea>
+  <label for="buyerPin">पिन कोड</label>
+  <input id="buyerPin" type="text" inputmode="numeric" maxlength="6" placeholder="6 अंकों का PIN code" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #e5cbd6;border-radius:8px">
+  <button class="checkout" onclick="submitOrder()">WhatsApp पर ऑर्डर भेजें और UPI खोलें</button>
+  <p style="font-size:12px;color:#76666e;line-height:1.5">पहले WhatsApp पर ऑर्डर विवरण भेजें, फिर UPI ऐप में भुगतान करें। भुगतान सफल होने की पुष्टि अपने UPI ऐप/बैंक में जरूर करें।</p>
+ </div>
+ <p style="font-size:12px;color:#76666e;line-height:1.5">केवल UPI ऐप में सफल रसीद दिखने पर ही भुगतान पूरा माना जाएगा।</p>
 </div>
 <script>
 const DEFAULT_PRODUCTS=[
@@ -109,18 +122,29 @@ function updateCart(){let n=cart.reduce((s,p)=>s+p.qty,0);document.getElementByI
 function removeItem(id){cart=cart.filter(p=>p.id!==id);updateCart()}
 function openCart(){document.getElementById('drawer').classList.add('open')}
 function closeCart(){document.getElementById('drawer').classList.remove('open')}
-function checkout(){
+function showOrderForm(){
  if(!cart.length){alert('पहले Cart में प्रोडक्ट जोड़ें।');return}
+ document.getElementById('orderForm').hidden=false;
+ document.getElementById('checkoutStart').hidden=true;
+}
+function submitOrder(){
+ const name=document.getElementById('buyerName').value.trim();
+ const phone=document.getElementById('buyerPhone').value.trim();
+ const address=document.getElementById('buyerAddress').value.trim();
+ const pin=document.getElementById('buyerPin').value.trim();
+ if(!name||!/^\\d{10}$/.test(phone)||!address||!/^\\d{6}$/.test(pin)){
+  alert('कृपया नाम, सही 10 अंकों का मोबाइल नंबर, पूरा पता और 6 अंकों का PIN code भरें।');return;
+ }
  const upi=settings.upi||'';
  if(!upi||!upi.includes('@')){alert('Store Manager में सही UPI ID सेव करें।');return}
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const summary=cart.map(p=>`${p.name} x ${p.qty} = Rs.${p.price*p.qty}`).join('\n');
- const note=`Riddhi Piyu order: ${summary}`;
- const url=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(settings.upiName||'Riddhi Piyu')}&am=${total}&cu=INR&tn=${encodeURIComponent('Jewellery order')}`;
- const message=`Order details:\n${summary}\nTotal: Rs.${total}\nUPI ID: ${upi}\nPayment karne ke baad UPI receipt seller ko bhejein.`;
- try{navigator.clipboard?.writeText(message)}catch(e){}
- alert('UPI ऐप खुलेगा। भुगतान करने से पहले नाम और रकम जाँचें। ऑर्डर विवरण कॉपी करने की कोशिश की गई है। भुगतान की पुष्टि seller को UPI ऐप/बैंक में करनी होगी।');
- window.location.href=url;
+ const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+ const summary=cart.map(p=>`${p.name} x ${p.qty} = ₹${p.price*p.qty}`).join('\\n');
+ const message=`नया ऑर्डर - Riddhi Piyu Jewellery\\nनाम: ${name}\\nमोबाइल: ${phone}\\nडिलीवरी पता: ${address}\\nपिन कोड: ${pin}\\n\\nप्रोडक्ट:\\n${summary}\\n\\nकुल: ₹${total}\\nग्राहक UPI ऐप में भुगतान की रसीद से पुष्टि करेगा।`;
+ const whatsappUrl='https://wa.me/917697132066?text='+encodeURIComponent(message);
+ const upiUrl='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(settings.upiName||'Riddhi Piyu')+'&am='+total+'&cu=INR&tn='+encodeURIComponent('Riddhi Piyu jewellery order');
+ // Open WhatsApp directly from the customer's button tap to avoid popup blocking.
+ window.open(whatsappUrl,'_blank');
+ setTimeout(()=>{window.location.href=upiUrl;},800);
 }
 function loginAdmin(){if(document.getElementById('adminPin').value===settings.pin){document.getElementById('adminLogin').hidden=true;document.getElementById('adminPanel').hidden=false;document.getElementById('upiId').value=settings.upi;document.getElementById('upiName').value=settings.upiName;showAdminList()}else alert('गलत PIN')}
 function logoutAdmin(){document.getElementById('adminPanel').hidden=true;document.getElementById('adminLogin').hidden=false;document.getElementById('adminPin').value=''}
